@@ -1,0 +1,40 @@
+name: qibla
+description: "Qibla. — Modern minimalist Qibla Compass, Prayer Times, and Digital Tasbih."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_compass: ^0.8.1
+  geolocator: ^14.0.2
+  geocoding: ^5.0.1
+  adhan: ^2.0.0+1
+  google_fonts: ^6.2.1
+  flutter_animate: ^4.5.2
+  shared_preferences: ^2.3.5
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Cairo-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Cairo-Bold.ttf
+          weight: 700
