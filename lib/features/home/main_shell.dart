@@ -5,7 +5,9 @@ import '../../core/services/location_service.dart';
 import '../../core/state/app_controller.dart';
 import '../../core/theme/app_colors.dart';
 import '../intro/language_selection_screen.dart';
+import '../prayer/adzan_service.dart';
 import '../prayer/prayer_screen.dart';
+import '../prayer/prayer_tracker_controller.dart';
 import '../qibla/qibla_screen.dart';
 import '../tasbih/tasbih_screen.dart';
 
@@ -20,17 +22,45 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> {
   final LocationController _locationController = LocationController();
+  final AdzanController _adzanController = AdzanController();
+  final PrayerTrackerController _trackerController = PrayerTrackerController();
   int _currentIndex = 0;
 
   @override
   void initState() {
     super.initState();
-    _locationController.initialize();
+    _locationController.addListener(_rescheduleAdzan);
+    _initServices();
+  }
+
+  Future<void> _initServices() async {
+    await Future.wait([
+      _adzanController.initialize(),
+      _trackerController.load(),
+    ]);
+    await _locationController.initialize();
+    _rescheduleAdzan();
+  }
+
+  void _rescheduleAdzan() {
+    if (!mounted) return;
+    final loc = _locationController.location;
+    final app = AppScope.of(context);
+    _adzanController.scheduleUpcomingPrayers(
+      latitude: loc.latitude,
+      longitude: loc.longitude,
+      cityName: loc.cityName,
+      strings: app.strings,
+      method: app.calculationMethod,
+    );
   }
 
   @override
   void dispose() {
+    _locationController.removeListener(_rescheduleAdzan);
     _locationController.dispose();
+    _adzanController.dispose();
+    _trackerController.dispose();
     super.dispose();
   }
 
@@ -79,7 +109,11 @@ class _MainShellState extends State<MainShell> {
 
     return LocationScope(
       controller: _locationController,
-      child: Scaffold(
+      child: AdzanScope(
+        controller: _adzanController,
+        child: PrayerTrackerScope(
+          controller: _trackerController,
+          child: Scaffold(
         extendBody: true,
         body: SafeArea(
           bottom: false,
@@ -220,6 +254,8 @@ class _MainShellState extends State<MainShell> {
               label: strings.tabTasbih,
             ),
           ],
+          ),
+        ),
         ),
       ),
     );

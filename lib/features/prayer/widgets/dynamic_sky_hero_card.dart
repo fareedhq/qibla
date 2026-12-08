@@ -11,6 +11,7 @@ class DynamicSkyHeroCard extends StatelessWidget {
     required this.snapshot,
     required this.remaining,
     required this.cityName,
+    required this.hijriDateText,
     required this.isFallbackLocation,
     required this.strings,
     required this.onRefreshLocation,
@@ -19,6 +20,7 @@ class DynamicSkyHeroCard extends StatelessWidget {
   final PrayerScheduleSnapshot snapshot;
   final Duration remaining;
   final String cityName;
+  final String hijriDateText;
   final bool isFallbackLocation;
   final AppStrings strings;
   final VoidCallback onRefreshLocation;
@@ -194,7 +196,15 @@ class DynamicSkyHeroCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 26),
+                const SizedBox(height: 18),
+                Text(
+                  hijriDateText,
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                        color: Colors.white.withValues(alpha: 0.88),
+                        fontWeight: FontWeight.w600,
+                      ),
+                ),
+                const SizedBox(height: 10),
                 Text(
                   strings.nextPrayerLabel,
                   style: Theme.of(context).textTheme.labelSmall?.copyWith(

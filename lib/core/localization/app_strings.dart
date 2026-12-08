@@ -109,6 +109,149 @@ class AppStrings {
   String get prayerMaghrib => _pick(id: 'Maghrib', en: 'Maghrib', ar: 'المغرب');
   String get prayerIsha => _pick(id: 'Isya', en: 'Isha', ar: 'العشاء');
 
+  // Adzan Audio & Notifications
+  String get adzanTestButton => _pick(
+        id: 'Tes Adzan',
+        en: 'Test Adhan',
+        ar: 'تجربة الأذان',
+      );
+  String get adzanStopButton => _pick(
+        id: 'Hentikan Adzan',
+        en: 'Stop Adhan',
+        ar: 'إيقاف الأذان',
+      );
+  String get adzanPlayingStatus => _pick(
+        id: 'Memutar Adzan Makkah...',
+        en: 'Playing Makkah Adhan...',
+        ar: 'جارٍ تشغيل أذان مكة...',
+      );
+  String get adzanEnabledTooltip => _pick(
+        id: 'Adzan Aktif',
+        en: 'Adhan Enabled',
+        ar: 'الأذان مفعّل',
+      );
+  String get adzanMutedTooltip => _pick(
+        id: 'Adzan Nonaktif',
+        en: 'Adhan Muted',
+        ar: 'الأذان مكتوم',
+      );
+  String get adzanScheduledSummary => _pick(
+        id: 'Notifikasi Adzan aktif',
+        en: 'Adhan alerts active',
+        ar: 'تنبيهات الأذان مفعّلة',
+      );
+  String get adzanAllMutedSummary => _pick(
+        id: 'Semua Adzan nonaktif',
+        en: 'All Adhan alerts muted',
+        ar: 'جميع تنبيهات الأذان مكتومة',
+      );
+  String adzanNotificationTitle(String prayerName) => _pick(
+        id: 'Waktu $prayerName Telah Tiba',
+        en: 'Time for $prayerName Prayer',
+        ar: 'حان وقت صلاة $prayerName',
+      );
+  String adzanNotificationBody(String cityName) => _pick(
+        id: 'Hayya \'alash shalah • $cityName',
+        en: 'Hayya \'alas salah • $cityName',
+        ar: 'حيّ على الصلاة • $cityName',
+      );
+  String get adzanChannelName => _pick(
+        id: 'Pengingat Adzan',
+        en: 'Adhan Reminders',
+        ar: 'تنبيهات الأذان',
+      );
+  String get adzanChannelDesc => _pick(
+        id: 'Notifikasi dan suara Adzan otomatis saat masuk waktu sholat.',
+        en: 'Automatic Adhan sound and notifications at prayer times.',
+        ar: 'إشعارات وصوت الأذان التلقائي عند دخول وقت الصلاة.',
+      );
+
+  // Prayer Tracker & Streak
+  String get trackerTitle => _pick(
+        id: 'Progres Sholat Hari Ini',
+        en: "Today's Prayer Tracker",
+        ar: 'تتبع صلوات اليوم',
+      );
+  String get trackerAllDone => _pick(
+        id: 'Alhamdulillah, 5 waktu lengkap!',
+        en: 'Alhamdulillah, all 5 completed!',
+        ar: 'الحمد لله، اكتملت الصلوات الخمس!',
+      );
+  String trackerStreakLabel(int days) => _pick(
+        id: '$days hari beruntun',
+        en: '$days-day streak',
+        ar: 'سلسلة $days أيام',
+      );
+  String get trackerCheckTooltip => _pick(
+        id: 'Tandai sudah sholat',
+        en: 'Mark prayer completed',
+        ar: 'تحديد الصلاة كمكتملة',
+      );
+
+  // Calculation Method & City Settings
+  String get settingsTitle => _pick(
+        id: 'Pengaturan Jadwal & Lokasi',
+        en: 'Schedule & Location Settings',
+        ar: 'إعدادات المواقيت والموقع',
+      );
+  String get calculationMethodTitle => _pick(
+        id: 'Metode Perhitungan',
+        en: 'Calculation Method',
+        ar: 'طريقة الحساب',
+      );
+  String get citySelectionTitle => _pick(
+        id: 'Lokasi / Kota',
+        en: 'Location / City',
+        ar: 'الموقع / المدينة',
+      );
+  String get useAutoGpsLabel => _pick(
+        id: 'Gunakan GPS Otomatis',
+        en: 'Use Automatic GPS',
+        ar: 'استخدام GPS التلقائي',
+      );
+  String get methodKemenag => _pick(
+        id: 'Kemenag RI (20° / 18°)',
+        en: 'Kemenag RI / SEA (20° / 18°)',
+        ar: 'إندونيسيا / جنوب شرق آسيا',
+      );
+  String get methodMwl => _pick(
+        id: 'Muslim World League',
+        en: 'Muslim World League',
+        ar: 'رابطة العالم الإسلامي',
+      );
+  String get methodUmmAlQura => _pick(
+        id: 'Umm Al-Qura (Makkah)',
+        en: 'Umm Al-Qura (Makkah)',
+        ar: 'أم القرى (مكة)',
+      );
+  String get methodIsna => _pick(
+        id: 'ISNA (Amerika Utara)',
+        en: 'ISNA (North America)',
+        ar: 'الجمعية الإسلامية بأمريكا الشمالية',
+      );
+  String get settingsTooltip => _pick(
+        id: 'Pengaturan Metode & Kota',
+        en: 'Method & City Settings',
+        ar: 'إعدادات الحساب والمدينة',
+      );
+
+  // Doa Harian & Dzikir Pagi/Petang
+  String get dailyDuaButton => _pick(
+        id: 'Doa & Dzikir Harian',
+        en: 'Daily Duas & Adhkar',
+        ar: 'الأدعية والأذكار اليومية',
+      );
+  String get dailyDuaTitle => _pick(
+        id: 'Doa Harian & Dzikir',
+        en: 'Daily Duas & Adhkar',
+        ar: 'الأدعية والأذكار اليومية',
+      );
+  String get dailyDuaSubtitle => _pick(
+        id: 'Bacaan ringkas pagi, petang, dan aktivitas sehari-hari.',
+        en: 'Essential morning, evening, and everyday supplications.',
+        ar: 'أذكار الصباح والمساء والأدعية اليومية المختارة.',
+      );
+
   // Location & Permissions
   String get detectingLocation => _pick(
         id: 'Mendeteksi lokasi...',

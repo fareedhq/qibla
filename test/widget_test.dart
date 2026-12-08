@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:qibla/core/localization/app_language.dart';
 import 'package:qibla/core/localization/app_strings.dart';
+import 'package:qibla/core/utils/hijri_date.dart';
 import 'package:qibla/features/prayer/prayer_service.dart';
 
 void main() {
@@ -35,5 +36,13 @@ void main() {
     }
     expect(AppLanguage.ar.isRtl, isTrue);
     expect(AppLanguage.id.isRtl, isFalse);
+  });
+
+  test('HijriDate converts Gregorian dates offline into localized strings', () {
+    final hijri = HijriDate.fromGregorian(DateTime(2026, 12, 8));
+    expect(hijri.year, greaterThanOrEqualTo(1448));
+    expect(hijri.format(AppLanguage.id), endsWith('H'));
+    expect(hijri.format(AppLanguage.en), endsWith('AH'));
+    expect(hijri.format(AppLanguage.ar), endsWith('هـ'));
   });
 }

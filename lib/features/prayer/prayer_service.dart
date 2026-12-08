@@ -4,6 +4,36 @@ import '../../core/theme/app_colors.dart';
 
 enum PrayerType { fajr, sunrise, dhuhr, asr, maghrib, isha }
 
+enum PrayerCalculationMethod {
+  kemenag('kemenag'),
+  mwl('mwl'),
+  ummAlQura('umm_al_qura'),
+  isna('isna');
+
+  const PrayerCalculationMethod(this.code);
+  final String code;
+
+  static PrayerCalculationMethod fromCode(String? code) {
+    return PrayerCalculationMethod.values.firstWhere(
+      (m) => m.code == code,
+      orElse: () => PrayerCalculationMethod.kemenag,
+    );
+  }
+
+  String label(AppStrings strings) {
+    switch (this) {
+      case PrayerCalculationMethod.kemenag:
+        return strings.methodKemenag;
+      case PrayerCalculationMethod.mwl:
+        return strings.methodMwl;
+      case PrayerCalculationMethod.ummAlQura:
+        return strings.methodUmmAlQura;
+      case PrayerCalculationMethod.isna:
+        return strings.methodIsna;
+    }
+  }
+}
+
 class PrayerEntry {
   const PrayerEntry({
     required this.type,
@@ -54,24 +84,39 @@ class PrayerScheduleSnapshot {
   }
 }
 
-/// Offline-first prayer time calculation using `adhan` with Kemenag RI (20°/18°) parameters.
+/// Offline-first prayer time calculation using `adhan` with selectable calculation methods.
 class PrayerService {
   const PrayerService._();
 
-  static CalculationParameters _kemenagParameters() {
-    // Kemenag RI standard: Fajr 20°, Isha 18°, Shafi'i madhab (matches Singapore/SEA).
-    final params = CalculationMethod.singapore.getParameters();
-    params.madhab = Madhab.shafi;
-    return params;
+  static CalculationParameters parametersFor(PrayerCalculationMethod method) {
+    switch (method) {
+      case PrayerCalculationMethod.kemenag:
+        final params = CalculationMethod.singapore.getParameters();
+        params.madhab = Madhab.shafi;
+        return params;
+      case PrayerCalculationMethod.mwl:
+        final params = CalculationMethod.muslim_world_league.getParameters();
+        params.madhab = Madhab.shafi;
+        return params;
+      case PrayerCalculationMethod.ummAlQura:
+        final params = CalculationMethod.umm_al_qura.getParameters();
+        params.madhab = Madhab.shafi;
+        return params;
+      case PrayerCalculationMethod.isna:
+        final params = CalculationMethod.north_america.getParameters();
+        params.madhab = Madhab.shafi;
+        return params;
+    }
   }
 
   static PrayerScheduleSnapshot compute({
     required double latitude,
     required double longitude,
     required DateTime now,
+    PrayerCalculationMethod method = PrayerCalculationMethod.kemenag,
   }) {
     final coordinates = Coordinates(latitude, longitude);
-    final params = _kemenagParameters();
+    final params = parametersFor(method);
     final today = DateComponents.from(now);
     final todayTimes = PrayerTimes(coordinates, today, params);
 
